@@ -2,15 +2,15 @@
 
 Personal site for Fennik, a free-software developer who builds Wayland shells in Quickshell and runs Gentoo Linux.
 
-Dial: ENERGY 2 / RHYTHM 2 / MOTION 1
+Dial: ENERGY 2 / RHYTHM 2 / MOTION 2
 
-Design Read: Reading this as a personal homepage for people who care about free software and desktop Linux, in a print-inspired monochrome editorial style, dial ENERGY 2 / RHYTHM 2 / MOTION 1.
+Design Read: Reading this as a personal homepage for people who care about free software and desktop Linux, in a print-inspired monochrome editorial style, dial ENERGY 2 / RHYTHM 2 / MOTION 2.
 
 ## Dials
 
 - **ENERGY 2**: the oversized serif name and strong rules give the page a voice, but there is no color, glow, or ornament competing with the content.
 - **RHYTHM 2**: one editorial grid (index label left, content right) runs through every section, with two deliberate breaks: the masthead-scale name in the intro and the inverted Contact band at the end.
-- **MOTION 1**: hover, focus and active states only. No reveals, typing effects, marquees, blurs or looping animation.
+- **MOTION 2**: one-time entrance and scroll-in reveals plus hover and focus transitions. No loops, parallax, typing effects, marquees, blurs or scroll-jacking.
 
 ## Palette
 
@@ -44,6 +44,13 @@ Reason: Fennik asked for monochrome minimalist. Grayscale plus typographic contr
 - Projects and writing are index rows, not card grids; each row is one link with a real destination.
 - The Contact band is the one full-bleed involution of the palette.
 
+## Motion
+
+- The masthead plays one entrance on load: the serif name wipes in from the left, the rule under it draws across, and the lede follows 200ms later. Reason: it lands the eye on the name first without making every section perform.
+- Section heads and content blocks rise 14px and fade in once as they enter the viewport (IntersectionObserver plus Web Animations API in `main.js`). Blocks entering in the same frame stagger by 70ms, capped at 210ms. Reason: it gives long scrolls a light editorial cadence and then holds still while reading.
+- Hover and focus keep the existing transitions; project and post titles nudge 4px right on hover and 2px on press so each row reads as one link. Reason: the row is the control, and the title shift confirms the whole line is clickable.
+- The default state of all content is visible; reveals start from JavaScript only, so nothing depends on motion to be readable. Under `prefers-reduced-motion: reduce`, all entrance, reveal and nudge motion is removed.
+
 ## Decision log (R-31)
 
 - Why grayscale: explicit user direction; one accent gesture, the inverted contact band, is enough contrast.
@@ -51,5 +58,6 @@ Reason: Fennik asked for monochrome minimalist. Grayscale plus typographic contr
 - Why flat background with no grid, glow or gradient: none of those serve the content; a plain paper field lets the type and rules carry the hierarchy.
 - Why no shadows, no rounded corners, no cards: rules and whitespace define structure, avoiding nested boxes and floating card defaults.
 - Why no terminal window or monogram gimmick: the fake terminal was removed; the small geometric fox mark (already the site's favicon) is the only icon.
-- Why motion stops at hover/focus: MOTION 1; nothing moves on its own.
+- Why motion is MOTION 2 and one-time only: the masthead entrance and first scroll-in reveal add editorial life, then the page holds still; nothing loops or runs while reading.
+- Why no ambient snow or marquee even though justdew.me was a reference: the monochrome editorial direction carries identity through type and rules, and constant motion would compete with the writing and project list.
 - Why all copy is plain and specific: no em dashes, no invented numbers or testimonials; only facts from Fennik's public repositories and local setup.

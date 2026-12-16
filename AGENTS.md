@@ -13,7 +13,10 @@ antislop skills are installed globally at `~/.config/opencode/skills/`. For UI, 
 - `index.html`: intro, About, Projects, Writing, Contact.
 - `blog/index.html`: post list; `blog/hello-world.html` and `blog/building-island.html`: posts.
 - `styles.css`: all styles. Tokens live in `:root` (light) and `:root[data-theme="dark"]` at the top.
-- `main.js`: theme toggle and copy-email button only. Keep it small; no scroll, typing or marquee effects.
+- `main.js`: theme toggle, copy-email button, and one-time section reveals. Keep it small; no loops, typing or marquee effects.
+- `tools/new-post.py`: creates drafts in `posts/` and publishes Markdown posts to `blog/`, `index.html`, `blog/index.html` and `feed.xml`.
+- `tools/post-template.html`: article HTML wrapper used by `tools/new-post.py`.
+- `posts/`: Markdown post drafts created by `--draft`.
 - `404.html`: custom not-found page. Uses absolute paths (`/styles.css`, `/main.js`) because it is served at arbitrary URLs.
 - `assets/favicon.svg`: monochrome fox mark.
 - `assets/og.png`: 1200x630 social preview. Re-render when identity changes.
@@ -24,7 +27,7 @@ antislop skills are installed globally at `~/.config/opencode/skills/`. For UI, 
 
 - No em dashes anywhere in user-facing text (antislop R-02).
 - Only real facts from Fennik's repositories and setup. No invented metrics, dates, testimonials or claims.
-- New post: copy an existing post's structure in `blog/`, add a row to `index.html` and `blog/index.html`, and add an `<item>` to `feed.xml`.
+- New post: run `python3 tools/new-post.py --draft "Title"`, fill in `posts/<slug>.md`, then run `python3 tools/new-post.py posts/<slug>.md`. It writes `blog/<slug>.html` and updates `index.html`, `blog/index.html` and `feed.xml`. Hand-written posts are untouched unless `--force` is passed.
 
 ## Verify
 

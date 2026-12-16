@@ -9,7 +9,7 @@ Design direction and reasons are in `DESIGN.md`. Project notes for coding agents
 ```
 index.html            intro, about, projects, writing, contact
 styles.css            all styles (monochrome light and dark themes)
-main.js               theme toggle and copy-email button
+main.js               theme toggle, copy-email button and one-time section reveals
 blog/
   index.html          list of posts
   hello-world.html    post
@@ -19,6 +19,10 @@ feed.xml              RSS feed
 assets/
   favicon.svg         monochrome fox mark
   og.png              social preview (1200x630)
+tools/
+  new-post.py         create drafts and publish markdown posts
+  post-template.html  article HTML wrapper used by new-post.py
+posts/                markdown drafts created by --draft
 DESIGN.md             design direction, dials, palette, typography, reasons
 AGENTS.md             project notes for OpenCode sessions
 .opencode/opencode.json  loads DESIGN.md as project instructions
@@ -36,7 +40,7 @@ python3 -m http.server 8000
 
 - **Text and links**: edit `index.html`; sections are marked by id (`about`, `projects`, `writing`, `contact`).
 - **Projects**: each entry in `index.html` is an `<a class="project-row">` inside `.project-list`; edit the name, description, meta label and link.
-- **Adding a post**: copy an existing file in `blog/`, edit it, add a `.post-row` to `index.html` and `blog/index.html`, and add an `<item>` to `feed.xml`.
+- **Adding a post**: run `python3 tools/new-post.py --draft "Post title"` and edit `posts/<slug>.md` (front matter `title:`, `date:`, `description:`, then the Markdown body with `##` headings). Publish or update it with `python3 tools/new-post.py posts/<slug>.md`; the script writes `blog/<slug>.html` and updates `index.html`, `blog/index.html` and `feed.xml`. It handles paragraphs, headings, lists, blockquotes, fenced code blocks, inline code, links, bold and italics, and rejects em dashes. Existing hand-written posts can still be edited directly; the script will not overwrite them without `--force`.
 - **Colors and type**: tokens live in the `:root` and `:root[data-theme="dark"]` blocks at the top of `styles.css`. Check any new pairing with `~/.config/opencode/skills/antislop-human/contrast-check.py`.
 - **Social preview**: replace `assets/og.png` (1200x630) when the identity changes.
 

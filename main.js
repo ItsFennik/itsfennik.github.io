@@ -95,4 +95,54 @@
       }
     });
   });
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function initReveals() {
+    if (reduceMotion || !('IntersectionObserver' in window) || typeof Element.prototype.animate !== 'function') {
+      return;
+    }
+
+    var targets = document.querySelectorAll(
+      '.section-head, .about-text, .setup, .section-note, .project-list, ' +
+      '.post-list, .section-foot, .contact .section-body > p, ' +
+      '.contact-line, .contact-links, .page-head .wrap, .article-inner > *, ' +
+      '.notfound .wrap'
+    );
+
+    if (!targets.length) return;
+
+    var observer = new IntersectionObserver(function (entries) {
+      var order = 0;
+
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+
+        var el = entry.target;
+        observer.unobserve(el);
+        el.animate(
+          [
+            { opacity: 0, transform: 'translateY(14px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ],
+          {
+            duration: 560,
+            delay: Math.min(order * 70, 210),
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'backwards'
+          }
+        );
+        order += 1;
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -6% 0px'
+    });
+
+    Array.prototype.forEach.call(targets, function (el) {
+      observer.observe(el);
+    });
+  }
+
+  initReveals();
 })();
