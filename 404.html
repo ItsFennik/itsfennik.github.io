@@ -3,82 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — fennik.xyz</title>
+  <title>Page not found · Fennik</title>
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#060e12" />
+  <meta name="theme-color" id="meta-theme-color" content="#f7f7f7" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
+
   <script>
     (function () {
-      var root = document.documentElement;
-      root.classList.add('js');
+      var theme = 'light';
       try {
         var saved = localStorage.getItem('fennik-theme');
-        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
       } catch (e) {}
+      if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     })();
   </script>
 </head>
 <body>
-  <header class="site-nav" id="site-nav">
-    <div class="container nav-inner">
-      <a class="brand" href="/" aria-label="fennik — home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Fennik, home">
         <svg class="fox" viewBox="0 0 64 64" aria-hidden="true">
-          <polygon points="8,4 26,19 14,36" fill="var(--accent)"/>
-          <polygon points="56,4 38,19 50,36" fill="var(--accent)"/>
-          <polygon points="12,11 22,20 15,30" fill="var(--fox-cut)"/>
-          <polygon points="52,11 42,20 49,30" fill="var(--fox-cut)"/>
-          <polygon points="10,26 25,21 32,23 39,21 54,26 50,41 41,50 32,58 23,50 14,41" fill="var(--accent)"/>
-          <polygon points="32,34 40,45 32,58 24,45" fill="var(--fox-muzzle)"/>
-          <polygon points="17,32 25,35 20,38" fill="var(--fox-cut)"/>
-          <polygon points="47,32 39,35 44,38" fill="var(--fox-cut)"/>
-          <polygon points="32,45 35,48 32,52 29,48" fill="var(--fox-cut)"/>
+          <polygon points="8,4 26,19 14,36" fill="currentColor"/>
+          <polygon points="56,4 38,19 50,36" fill="currentColor"/>
+          <polygon points="12,11 22,20 15,30" fill="var(--bg)"/>
+          <polygon points="52,11 42,20 49,30" fill="var(--bg)"/>
+          <polygon points="10,26 25,21 32,23 39,21 54,26 50,41 41,50 32,58 23,50 14,41" fill="currentColor"/>
+          <polygon points="32,34 40,45 32,58 24,45" fill="var(--bg)"/>
+          <polygon points="17,32 25,35 20,38" fill="var(--bg)"/>
+          <polygon points="47,32 39,35 44,38" fill="var(--bg)"/>
+          <polygon points="32,45 35,48 32,52 29,48" fill="currentColor"/>
         </svg>
         <span>fennik<span class="brand-tld">.xyz</span></span>
       </a>
 
-      <div class="nav-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
-          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-          </svg>
-          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
-          </svg>
-        </button>
-      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/#about">about</a>
+        <a href="/#projects">projects</a>
+        <a href="/blog/">writing</a>
+        <a href="/#contact">contact</a>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span id="theme-label" aria-hidden="true">dark</span>
+      </button>
     </div>
   </header>
 
-  <main id="main" class="container">
+  <main id="main">
     <section class="notfound">
-      <p class="eyebrow"><span>//</span> error 404</p>
-      <h1>404</h1>
-
-      <div class="terminal" aria-label="Error output">
-        <div class="term-bar" aria-hidden="true">
-          <span class="term-dots"><i></i><i></i><i></i></span>
-          <span class="term-title">fennik@xyz: ~</span>
-        </div>
-        <div class="term-body">
-          <p class="term-line"><span class="prompt">~$</span> <span class="cmd">cd /this-page</span></p>
-          <p class="term-out">cd: no such file or directory</p>
-          <p class="term-line"><span class="prompt">~$</span> <span class="term-cursor" aria-hidden="true"></span></p>
-        </div>
-      </div>
-
-      <p>This page wandered off — it probably got lost somewhere in the dotfiles. Let's get you back home.</p>
-
-      <div class="notfound-actions">
-        <a class="btn btn-primary" href="/">take me home <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="https://github.com/ItsFennik" target="_blank" rel="noopener">github <span aria-hidden="true">↗</span></a>
+      <div class="wrap">
+        <p class="section-index">404</p>
+        <h1>Page not found</h1>
+        <p>This address does not exist on fennik.xyz. It may have been moved or removed.</p>
+        <p><a class="home-link" href="/">Back to the home page</a></p>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">
+        <svg class="fox" viewBox="0 0 64 64" aria-hidden="true">
+          <polygon points="8,4 26,19 14,36" fill="currentColor"/>
+          <polygon points="56,4 38,19 50,36" fill="currentColor"/>
+          <polygon points="12,11 22,20 15,30" fill="var(--bg)"/>
+          <polygon points="52,11 42,20 49,30" fill="var(--bg)"/>
+          <polygon points="10,26 25,21 32,23 39,21 54,26 50,41 41,50 32,58 23,50 14,41" fill="currentColor"/>
+          <polygon points="32,34 40,45 32,58 24,45" fill="var(--bg)"/>
+          <polygon points="17,32 25,35 20,38" fill="var(--bg)"/>
+          <polygon points="47,32 39,35 44,38" fill="var(--bg)"/>
+          <polygon points="32,45 35,48 32,52 29,48" fill="currentColor"/>
+        </svg>
+        <span>fennik.xyz</span>
+        <span aria-hidden="true">·</span>
+        <span>© 2026 Fennik</span>
+      </p>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/ItsFennik" target="_blank" rel="noopener">github<span class="sr-only"> (opens in new tab)</span></a>
+        <a href="https://github.com/ItsFennik/itsfennik.github.io" target="_blank" rel="noopener">source<span class="sr-only"> (opens in new tab)</span></a>
+        <a href="/feed.xml">rss</a>
+        <a href="mailto:kexonlaviticus@pm.me">email</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="/main.js"></script>
 </body>

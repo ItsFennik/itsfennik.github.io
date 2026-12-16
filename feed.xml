@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>fennik.xyz — writing</title>
+    <title>fennik.xyz · writing</title>
     <link>https://fennik.xyz/blog/</link>
-    <description>Notes on Linux, Wayland shells, free software and whatever else Fennik is tinkering with.</description>
+    <description>Posts by Fennik about Linux, Wayland shells, free software and whatever else he is working on.</description>
     <language>en</language>
     <atom:link href="https://fennik.xyz/feed.xml" rel="self" type="application/rss+xml" />
 
@@ -12,7 +12,7 @@
       <link>https://fennik.xyz/blog/hello-world.html</link>
       <guid isPermaLink="true">https://fennik.xyz/blog/hello-world.html</guid>
       <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
-      <description>New domain, new site, same me. Why I built fennik.xyz from scratch and what's coming next.</description>
+      <description>Why I finally put a site online, and why it is hand-written HTML and CSS.</description>
     </item>
 
     <item>
@@ -20,7 +20,7 @@
       <link>https://fennik.xyz/blog/building-island.html</link>
       <guid isPermaLink="true">https://fennik.xyz/blog/building-island.html</guid>
       <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Notes on Island and Umbra — macOS-inspired Wayland shells built with Quickshell and QML.</description>
+      <description>Notes on Island and Umbra, two macOS-inspired Wayland shells built with Quickshell and QML.</description>
     </item>
   </channel>
 </rss>

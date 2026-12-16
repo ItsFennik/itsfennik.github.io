@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#071216"/>
-  <polygon points="8,4 26,19 14,36" fill="#3fd6c6"/>
-  <polygon points="56,4 38,19 50,36" fill="#3fd6c6"/>
-  <polygon points="12,11 22,20 15,30" fill="#071216"/>
-  <polygon points="52,11 42,20 49,30" fill="#071216"/>
-  <polygon points="10,26 25,21 32,23 39,21 54,26 50,41 41,50 32,58 23,50 14,41" fill="#3fd6c6"/>
-  <polygon points="32,34 40,45 32,58 24,45" fill="#e6fbfa"/>
-  <polygon points="17,32 25,35 20,38" fill="#071216"/>
-  <polygon points="47,32 39,35 44,38" fill="#071216"/>
-  <polygon points="32,45 35,48 32,52 29,48" fill="#071216"/>
+  <rect width="64" height="64" fill="#f7f7f7"/>
+  <polygon points="8,4 26,19 14,36" fill="#111111"/>
+  <polygon points="56,4 38,19 50,36" fill="#111111"/>
+  <polygon points="12,11 22,20 15,30" fill="#f7f7f7"/>
+  <polygon points="52,11 42,20 49,30" fill="#f7f7f7"/>
+  <polygon points="10,26 25,21 32,23 39,21 54,26 50,41 41,50 32,58 23,50 14,41" fill="#111111"/>
+  <polygon points="32,34 40,45 32,58 24,45" fill="#f7f7f7"/>
+  <polygon points="17,32 25,35 20,38" fill="#f7f7f7"/>
+  <polygon points="47,32 39,35 44,38" fill="#f7f7f7"/>
+  <polygon points="32,45 35,48 32,52 29,48" fill="#111111"/>
 </svg>
