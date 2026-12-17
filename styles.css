@@ -1237,6 +1237,110 @@ img, svg {
   }
 }
 
+/* Desktop settles into a vertical nav rail on the left, with the content column to its right. */
+
+@media (min-width: 1024px) {
+  .page {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    min-height: 100vh;
+  }
+
+  .site-header {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    z-index: 2;
+    overflow-y: auto;
+    background: transparent;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .site-header .header-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 28px 22px 24px;
+    background: transparent;
+    gap: 0;
+  }
+
+  .brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .brand .fox {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-word {
+    font-size: 1.8rem;
+  }
+
+  .site-nav {
+    flex-direction: column;
+    align-items: stretch;
+    justify-self: stretch;
+    width: 100%;
+    margin-top: 44px;
+    gap: 2px;
+  }
+
+  .site-nav a {
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0 10px;
+    position: relative;
+  }
+
+  .site-nav a[aria-current="page"] {
+    text-decoration: none;
+  }
+
+  .site-nav a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    background: var(--accent);
+  }
+
+  .theme-toggle {
+    justify-self: flex-start;
+    margin: 36px 0 0 2px;
+    padding: 0 8px 0 0;
+  }
+
+  .page > main {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .site-footer {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .wrap {
+    width: min(980px, 100% - 20px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
