@@ -717,6 +717,10 @@ img, svg {
 }
 
 .contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--inv-muted);
