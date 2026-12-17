@@ -387,29 +387,16 @@
       foxes = [];
       hearts = [];
 
+      var wrapW = Math.min(1180, vw - 20);
+      var sidePx = Math.max(0, (vw - wrapW) / 2);
+      var marginCells = Math.floor(sidePx / cell);
       var top = Math.max(2, H - SH - 1);
 
-      if (vw >= 1024) {
-        var railCells = Math.round(220 / cell);
-        foxes.push(makeFox(Math.max(1, Math.round((railCells - SW) / 2)), top, false));
-
-        var colW = vw - 220;
-        var wrapW = Math.min(980, colW - 20);
-        var marginPx = (colW - wrapW) / 2;
-        if (marginPx >= SW * cell + 8) {
-          var rx = Math.round((vw - marginPx / 2) / cell - SW / 2);
-          if (rx + SW <= W) foxes.push(makeFox(rx, top, false));
-        }
+      if (marginCells >= SW + 3 && W >= 2 * (SW + 3)) {
+        foxes.push(makeFox(Math.max(1, marginCells - SW - 2), top, true));
+        foxes.push(makeFox(W - marginCells + 2, top, false));
       } else {
-        var wrapW = Math.min(1180, vw - 20);
-        var sidePx = Math.max(0, (vw - wrapW) / 2);
-        var marginCells = Math.floor(sidePx / cell);
-        if (marginCells >= SW + 3 && W >= 2 * (SW + 3)) {
-          foxes.push(makeFox(Math.max(1, marginCells - SW - 2), top, true));
-          foxes.push(makeFox(W - marginCells + 2, top, false));
-        } else {
-          foxes.push(makeFox(Math.max(1, W - SW - 1), top, false));
-        }
+        foxes.push(makeFox(Math.max(1, W - SW - 1), top, false));
       }
 
       var rand = seeded(90210 + W * 7 + H * 13);
