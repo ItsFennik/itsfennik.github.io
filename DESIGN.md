@@ -68,7 +68,7 @@ All fonts are self-hosted as woff2 in `assets/fonts/` and declared in `styles.cs
 - A 1180px wrap with 32px inner padding (`min(1180px, 100% - 20px)` so narrow screens keep 10px margins) carries an opaque `--bg` sheet. The fixed thicket canvas sits behind the sheet, so text never collides with grass or foxes; at 1440px the 130px side margins show the thicket, and the article sheet (764px outer, 700px measure) leaves wider garden margins.
 - The footer has bottom padding (76px to 112px) outside the footer sheet, so the full ground band, grass, mushrooms and foxes show below the footer links at the end of every page.
 - Sections keep the editorial split: index and heading in a 3fr rail, content in 9fr. Hairline rules separate sections, project rows and post rows; there are no cards, shadows or rounded corners.
-- Header is not sticky and has no hamburger. On narrow screens it becomes two rows: brand and theme toggle, then a full-width row of four equal navigation links, each at least 44px tall.
+- Header is a full-width shelf with a bottom hairline, not sticky and with no hamburger: brand left, centered mono navigation, ghost theme button right. On narrow screens it becomes two rows: brand and theme toggle, then a full-width row of four equal navigation links, each at least 44px tall.
 - Every interactive target is at least 44px tall; project rows and post rows are block links with 18px to 22px vertical padding; prose links stay inline. Nothing has horizontal overflow at 320px through 1440px and beyond.
 - Focus rings are a 2px outline with 4px offset: amber on page surfaces, `--inv-fg` on the Contact band.
 
