@@ -7,7 +7,7 @@ Design direction and reasons are in `DESIGN.md`. Project notes for coding agents
 ## Structure
 
 ```
-index.html            greeting, about, projects, writing, contact
+index.html            greeting, about, projects, writing, keep android open, contact
 styles.css            all styles and theme tokens, including thicket canvas colors
 main.js               theme toggle, copy-email button, motion pause, reveals, thicket canvas
 blog/
@@ -39,7 +39,7 @@ python3 -m http.server 8000
 
 ## Editing
 
-- **Text and links**: edit `index.html`; sections are marked by id (`about`, `projects`, `writing`, `contact`).
+- **Text and links**: edit `index.html`; sections are marked by id (`about`, `projects`, `writing`, `keep-android-open`, `contact`).
 - **Projects**: each entry in `index.html` is an `<a class="project-row">` inside `.project-list`; edit the name, description, meta label and link.
 - **Adding a post**: run `python3 tools/new-post.py --draft "Post title"` and edit `posts/<slug>.md` (front matter `title:`, `date:`, `description:`, then the Markdown body with `##` headings). Publish or update it with `python3 tools/new-post.py posts/<slug>.md`; the script writes `blog/<slug>.html` and updates `index.html`, `blog/index.html` and `feed.xml`. It handles paragraphs, headings, lists, blockquotes, fenced code blocks, inline code, links, bold and italics, and rejects em dashes. Existing hand-written posts can still be edited directly; the script will not overwrite them without `--force`.
 - **Header and footer**: duplicated across `index.html`, `404.html`, both blog posts, `blog/index.html` and `tools/post-template.html`; update all copies together.

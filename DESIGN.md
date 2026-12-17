@@ -91,3 +91,4 @@ All fonts are self-hosted as woff2 in `assets/fonts/` and declared in `styles.cs
 - Why a pause control: the thicket animates for longer than five seconds, so WCAG 2.2.2 and R-39 require an accessible way to stop it; the footer button also reflects its state with text and `aria-pressed`.
 - Why no em dashes, fake metrics or invented claims: only Fennik's existing copy and real repositories are shown; no analytics, testimonials or numbers are added.
 - Why Contact stays inverted: it is still the single full-bleed break and the clearest call to action; the inversion swaps twilight for cream in dark mode so both themes get the same focal moment.
+- Why a Keep Android Open section: Fennik asked the site to talk about the campaign at keepandroidopen.org. The copy uses facts stated on that page and links to it for details and actions instead of inventing a personal statement or numbers.

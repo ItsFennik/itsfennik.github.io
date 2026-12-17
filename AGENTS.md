@@ -10,7 +10,7 @@ antislop skills are installed globally at `~/.config/opencode/skills/`. For UI, 
 
 ## Files
 
-- `index.html`: greeting, About, Projects, Writing, Contact. Also holds the canvas, inline fox SVG and footer motion toggle.
+- `index.html`: greeting, About, Projects, Writing, Keep Android Open, Contact. Also holds the canvas, inline fox SVG and footer motion toggle.
 - `blog/index.html`: post list; `blog/hello-world.html` and `blog/building-island.html`: posts.
 - `styles.css`: all styles. Tokens live in `:root` (light) and `:root[data-theme="dark"]` at the top, including the `--thicket-*` canvas colors. Font URLs resolve relative to the CSS file, so blog pages reuse them.
 - `main.js`: theme toggle (stores `fennik-theme`), copy-email button, motion pause button (stores `fennik-motion`), one-time section reveals, and the ambient thicket canvas (ground, foxes, fireflies, hearts). Keep it dependency-free.

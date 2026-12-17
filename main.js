@@ -157,7 +157,7 @@
     }
 
     var targets = document.querySelectorAll(
-      '.section-head, .about-text, .setup, .section-note, .project-list, ' +
+      '.section-head, .about-text, .setup, .section-note, .project-list, .campaign, ' +
       '.post-list, .section-foot, .contact .section-body > p, ' +
       '.contact-line, .contact-links, .page-head .wrap, .article-inner > *, ' +
       '.notfound .wrap'
