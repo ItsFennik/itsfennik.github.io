@@ -1,12 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#f7f7f7"/>
-  <polygon points="8,4 26,19 14,36" fill="#111111"/>
-  <polygon points="56,4 38,19 50,36" fill="#111111"/>
-  <polygon points="12,11 22,20 15,30" fill="#f7f7f7"/>
-  <polygon points="52,11 42,20 49,30" fill="#f7f7f7"/>
-  <polygon points="10,26 25,21 32,23 39,21 54,26 50,41 41,50 32,58 23,50 14,41" fill="#111111"/>
-  <polygon points="32,34 40,45 32,58 24,45" fill="#f7f7f7"/>
-  <polygon points="17,32 25,35 20,38" fill="#f7f7f7"/>
-  <polygon points="47,32 39,35 44,38" fill="#f7f7f7"/>
-  <polygon points="32,45 35,48 32,52 29,48" fill="#111111"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<rect width="16" height="16" fill="#1a1e25"/>
+<g transform="translate(1 1) scale(0.875)" shape-rendering="crispEdges">
+<path fill="#2b1c12" d="M2 0h2v1h-2zM12 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM10 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM3 7h2v1h-2zM11 7h2v1h-2zM14 7h1v1h-1zM1 8h1v1h-1zM3 8h2v1h-2zM11 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM7 11h2v1h-2zM14 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM3 13h2v1h-2zM11 13h2v1h-2zM4 14h2v1h-2zM10 14h2v1h-2zM6 15h4v1h-4z"/>
+<path fill="#d97c35" d="M2 1h2v1h-2zM12 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM2 4h12v1h-12zM3 5h10v1h-10zM2 6h12v1h-12zM2 7h1v1h-1zM5 7h6v1h-6zM13 7h1v1h-1zM2 8h1v1h-1zM5 8h6v1h-6zM13 8h1v1h-1zM2 9h1v1h-1zM6 9h4v1h-4zM13 9h1v1h-1zM2 10h1v1h-1zM7 10h2v1h-2zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1z"/>
+<path fill="#a54e1c" d="M3 2h1v1h-1zM12 2h1v1h-1zM3 3h2v1h-2zM11 3h2v1h-2z"/>
+<path fill="#f3d9ad" d="M3 9h3v1h-3zM10 9h3v1h-3zM3 10h4v1h-4zM9 10h4v1h-4zM3 11h4v1h-4zM9 11h4v1h-4zM4 12h8v1h-8zM5 13h6v1h-6zM6 14h4v1h-4z"/>
+</g></svg>
